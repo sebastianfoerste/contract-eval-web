@@ -592,7 +592,7 @@
     }
   ],
   "goldStatus": "v1 reference answers; v2 evidence: awaiting_returns",
-  "integritySha256": "75caa22f8cbcc05b0d8ac5ac722fb1c71cb1295d7b2a022db47ba110398e87e4",
+  "integritySha256": "4deefd24e776cd36193328ef1b7a67b3932b72e48b542a1a6e06f367fba47213",
   "methodologyHashes": {
     "src/contract_eval/__init__.py": "dda1d0206b667dedb690a8f56edcef647f62b81839a46a2cb3d03812b4c574b5",
     "src/contract_eval/__main__.py": "aed5144e7ede0574db80acd4336c9d7d8491285921234e5fda90d13ce45d5381",
@@ -680,6 +680,6 @@
   "repository": "https://github.com/sebastianfoerste/contract-review-eval-harness",
   "schema": "contract-eval.web-benchmark.v2",
   "scoringEdition": "v1",
-  "sourceCommit": "de67e4640f5bcf61731663eed0df3bdf4bde9e85",
+  "sourceCommit": "06772d74fff08b6276236d3cd938d1900c80e3c5",
   "version": "0.7.0rc1"
 }
