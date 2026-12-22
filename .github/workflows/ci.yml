@@ -1,8 +1,7 @@
 name: CI
 
-# Cloudflare Workers Builds deploys every push to main, so a pull request must
-# pass the full npm run check sequence, including the build and the local Worker
-# API check, before it is merged.
+# Runs the full npm run check sequence, including the build and the local Worker
+# API check. It deploys nothing.
 on:
   push:
     branches: [main]

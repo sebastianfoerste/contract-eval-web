@@ -64,7 +64,7 @@ npm run export:benchmark
 python3 scripts/export-benchmark.py --repo /path/to/contract-review-eval-harness
 ```
 
-`npm run check` also starts the built local Worker and runs the HTTP contract checks. To run the same checks against a server you started yourself, for example with `npm start`, or against the deployed Worker, pass its origin:
+`npm run check` also starts the built local Worker and runs the HTTP contract checks. To run the same checks against a server you started yourself, for example with `npm start`, or against a copy you host, pass its origin:
 
 ```bash
 node tests/api-check.mjs http://127.0.0.1:8787
@@ -74,9 +74,9 @@ Every supported case and scenario is checked against Python `score_review` (30 p
 
 ## Deployment
 
-The app is deployed to Cloudflare Workers as the Worker `contract-eval-web`. Cloudflare Workers Builds is connected to this repository: every push to `main` runs `npm run build` and then `npx wrangler deploy`. GitHub Actions runs lint, types, tests, the build and the local Worker API check on every pull request first. `.node-version` keeps the Cloudflare build on the same Node major as CI. The Worker uses no database, storage bucket or secret.
+Nothing is deployed from this repository, and it offers no hosted demo. Run the app locally as described under Development. GitHub Actions runs lint, types, tests, the build and the local Worker API check on every pull request and on every push to `main`; it publishes nothing. `.node-version` names the Node major that CI uses.
 
-To deploy by hand, sign in once with `npx wrangler login`, then run:
+The build is a Cloudflare Worker named `contract-eval-web` that uses no database, storage bucket or secret. To host your own copy in your Cloudflare account, sign in once with `npx wrangler login`, then run:
 
 ```bash
 npm run build
