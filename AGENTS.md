@@ -8,14 +8,14 @@ Companion repository to [`contract-review-eval-harness`](https://github.com/seba
 - `app/page.tsx` — Server component; reads the allowlisted shareable view, including exact quotation/comparison indices, locale and reference edition, and passes it to the workspace.
 - `app/workspace.tsx` — Client state: current run, server evaluation queue with retry, selection, URL sync, WebMCP tool registration.
 - `app/layout.tsx` — Metadata, viewport and the inline script that applies a stored theme before first paint. Keep that script in the body: a hand-written head element shifts React's generated ids and breaks hydration of the tabs.
-- `components/lab/` — Workspace views: `review.tsx` (the review sheet: list, clause notes, marked-up contract), `scores.tsx` (score band), `compare.tsx` (scenario matrix, change ledger, session runs), `method.tsx`, `primitives.tsx` (severity meter, tags, segmented control, theme switch).
+- `components/lab/` — Workspace views: `review.tsx` (the review sheet: list, clause notes, marked-up contract), `scores.tsx` (score band), `compare.tsx` (scenario matrix, clause by scenario finding grid, change ledger, session runs), `method.tsx`, `primitives.tsx` (severity meter, tags, segmented control, theme switch, link actions).
 - `app/api/evaluate/route.ts` — Bounded evaluation server endpoint (1 KiB input cap, allowlisted cases only).
 - `app/report/page.tsx` — Deterministic print-ready report. Browser Save as PDF is a user action, not a confirmed download.
-- `lib/i18n.ts`, `lib/presentation.ts`, `components/lab/locale.tsx` — EN/DE presentation. Original source text, quotes, identifiers, scores and reference rationales remain unchanged.
+- `lib/i18n.ts`, `lib/presentation.ts`, `components/lab/locale.tsx` — EN/DE presentation, including the edition label of the workspace header and the report page. Original source text, quotes, identifiers, scores and reference rationales remain unchanged.
 - `lib/scoring.ts` — Deterministic TypeScript scoring engine (`scoreReview`, `locate`, `normalize`). Port of Python `score_review`.
-- `lib/inspection.ts` — Presentation logic: alias resolution, risk findings, their priority and tier, plain-language readout, clause coverage, run changes.
+- `lib/inspection.ts` — Presentation logic: alias resolution, risk findings, their priority and tier, the rows of the finding grid, plain-language readout, clause coverage, run changes.
 - `lib/document.ts` — Contract block parsing with source offsets, clause sections and overlap-safe highlight segments.
-- `lib/view.ts` — Allowlisted parsing and serialization of the shareable URL view.
+- `lib/view.ts` — Allowlisted parsing and serialization of the shareable URL view, and the links to one finding, one quotation or the provenance panel.
 - `lib/benchmark.json` — Static snapshot of synthetic cases (`nda`, `saas`, `dpa`), gold answers, stub fixtures, and cryptographic hashes.
 - `scripts/export-benchmark.py` — Synchronizes synthetic inputs and parity vectors from `contract-review-eval-harness`.
 - `tests/scoring.test.mjs` — 30 Python scoring parity vectors plus edge-case tests; `tests/inspection.test.mjs`, `tests/document.test.mjs`, `tests/view.test.mjs` and `tests/report.test.mjs` check presentation, rendering, URL and report logic; `tests/export.test.mjs` verifies the export's integrity hashes, edition and release; `tests/annotator-names.test.mjs` mirrors the harness guard that fails if either annotator's personal name appears in a tracked file.

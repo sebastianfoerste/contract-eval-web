@@ -81,6 +81,21 @@ export function orderFindings(findings: RiskFinding[]) {
     .map(value => value.finding);
 }
 
+export type FindingGridRow<Name extends string> = { key: string; cells: Record<Name, RiskFinding | null> };
+
+/**
+ * One row per clause that is a risk in at least one of the runs, with its finding in each run.
+ * Rows follow the findings list of the first run; null means neither side raises a risk there.
+ */
+export function findingGrid<Name extends string>(gold: Parameters<typeof riskFindings>[0], runs: Record<Name, { review: Review; scores: Parameters<typeof riskFindings>[2] }>): FindingGridRow<Name>[] {
+  const names = Object.keys(runs) as Name[];
+  const findings = names.map(name => orderFindings(riskFindings(gold, runs[name].review, runs[name].scores)));
+  return [...new Set(findings.flat().map(finding => finding.key))].map(key => ({
+    key,
+    cells: Object.fromEntries(names.map((name, index) => [name, findings[index].find(finding => finding.key === key) ?? null])) as Record<Name, RiskFinding | null>,
+  }));
+}
+
 export type ReadoutPoint = { metric: MetricKey; tone: 'good' | 'issue' | 'info'; title: string; detail: string; findings: string[] };
 
 const withSeverity = (finding: RiskFinding, value = finding.expected) => `${clauseLabel(finding.key)} (${value})`;
