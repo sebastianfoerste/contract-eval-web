@@ -224,7 +224,7 @@ svg { flex-shrink: 0; }
 .tag-match { color: var(--ok); }
 .tag-exposure { color: var(--exposure); }
 .tag-alarm { color: var(--alarm); }
-.tag-note { color: var(--ink-3); font-weight: 500; }
+.tag-note, .tag-none { color: var(--ink-3); font-weight: 500; }
 
 .tone-icon { width: 16px; height: 16px; }
 .tone-good { color: var(--ok); }
@@ -245,11 +245,16 @@ svg { flex-shrink: 0; }
 .brand-mark svg { width: 16px; height: 16px; }
 .brand-text { display: flex; flex-direction: column; font-family: var(--font-serif); font-size: 18px; line-height: 1.1; }
 .brand-text small { font-family: var(--font-sans); font-size: 11px; font-weight: 500; color: #b9cad6; }
+.topbar-edition { margin-left: auto; }
 .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
 .topbar-right a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 6px; color: #e6eef3; }
 .topbar-right a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .topbar-right a svg { width: 15px; height: 15px; }
 .topbar :focus-visible { outline-color: #9edcd5; }
+.edition-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink-2); font-size: 12px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; text-align: left; }
+.edition-chip:hover { background: var(--sunken); color: var(--ink); }
+.topbar .edition-chip { border-color: rgb(255 255 255 / 25%); color: #e6eef3; }
+.topbar .edition-chip:hover { border-color: #9edcd5; background: none; color: #fff; }
 
 .lab-main { max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
 .premise { max-width: 86ch; margin: 18px 0 14px; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
@@ -338,6 +343,15 @@ svg { flex-shrink: 0; }
 .entry:hover { background: color-mix(in srgb, var(--paper) 70%, transparent); }
 .entry[aria-current=true] { background: var(--paper); box-shadow: inset 3px 0 0 var(--brand); }
 .entry:focus-visible { outline-offset: -2px; }
+/* The link action lies over the end of the row's first line, so the row stays one click target behind it.
+   It is positioned, so that its hidden status text scrolls with the list and does not lengthen the page. */
+.entry-row { display: grid; }
+.entry-row > * { grid-area: 1 / 1; min-width: 0; }
+.entry-row .entry-head { padding-right: 28px; }
+.entry-copy { position: relative; align-self: start; justify-self: end; margin: 6px 8px 0 0; color: var(--ink-3); }
+.entry-copy .icon-button { width: 28px; height: 28px; }
+.entry-copy .icon-button:hover { color: var(--ink); }
+.entry-copy .icon-button svg { width: 15px; height: 15px; }
 .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
 .entry-title { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
 .entry-sub { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--ink-3); font-size: 12.5px; }
@@ -408,6 +422,13 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
 .matrix td { font-variant-numeric: tabular-nums; }
 .matrix .is-current { background: var(--brand-soft); }
 .matrix-value { margin-right: 8px; font-weight: 550; }
+.finding-grid thead svg { display: inline-block; width: 14px; height: 14px; margin-left: 6px; vertical-align: -2px; }
+.finding-grid tbody td { padding: 6px 8px; }
+/* Positioned, so that its hidden row and column names scroll with the table and do not widen the page. */
+.grid-cell { position: relative; display: flex; align-items: center; width: 100%; min-height: 36px; padding: 5px 10px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); text-align: left; transition: border-color 0.15s; }
+.grid-cell.tier-exposure { border-color: var(--exposure-line); background: var(--exposure-soft); }
+.grid-cell.tier-alarm { border-color: var(--alarm-line); background: var(--alarm-soft); }
+.grid-cell:hover { border-color: var(--ink-2); }
 .current-tag { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: 11px; font-weight: 650; }
 
 .pair-heading { flex-wrap: wrap; }
@@ -519,7 +540,11 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
 /* Fingers need larger targets than a mouse pointer. */
 @media (pointer: coarse) {
   .icon-button { width: 44px; height: 44px; }
-  .button, .chip { min-height: 44px; }
+  .button, .chip, .edition-chip, .grid-cell { min-height: 44px; }
+  .entry-row > .entry { padding-right: 54px; }
+  .entry-row .entry-head { padding-right: 0; }
+  .entry-copy { align-self: center; margin: 0 5px 0 0; }
+  .entry-copy .icon-button { width: 44px; height: 44px; }
   .link-button { min-height: 44px; }
   .segment { min-height: 44px; }
   .mark-tag::after { inset: -12px; }
@@ -567,6 +592,7 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
 .print-report .report-line { margin:5px 0; }
 .print-report blockquote { margin:12px 0; border-left:3px solid var(--brand); padding:8px 16px; font-family:var(--font-serif); }
 .print-controls { display:flex; flex-wrap:wrap; gap:10px; }
+.print-controls .edition-chip { align-self:center; margin-left:auto; }
 .print-controls p { flex-basis:100%; color:var(--ink-2); font-size:13px; }
 @media (max-width:999px) {
   .mobile-steps { display:flex; gap:4px; position:sticky; top:0; z-index:3; padding:8px 0; background:var(--desk); }
@@ -578,6 +604,11 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
   .sheet-detail, .sheet-list, .sheet-contract { border-radius:10px; border:0; }
   .result-summary { gap:12px; }
   .case-actions { align-items:flex-start; }
+}
+/* Below this width the brand, the edition and the controls no longer fit side by side. */
+@media (max-width:760px) {
+  .topbar { height:auto; flex-wrap:wrap; gap:6px 16px; padding-block:8px; }
+  .topbar-edition { order:1; flex-basis:100%; }
 }
 @media (max-width:640px) {
   .topbar { height:auto; min-height:60px; flex-wrap:wrap; gap:8px; padding-block:10px; }
@@ -592,6 +623,7 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
   .case-actions .button-row { gap:6px; }
   .case-actions .button { font-size:12px; padding-inline:10px; }
   .print-report { padding:20px; }
+  .print-controls .edition-chip { margin-left:0; }
 }
 @media print {
   @page { size:A4; margin:17mm 16mm; }

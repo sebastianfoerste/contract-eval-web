@@ -107,20 +107,34 @@ export function ThemeSwitch() {
   </button>;
 }
 
-/** Copies the current address, which carries the contract, scenario, view and selected clause. */
-export function CopyLink() {
+/** Writes an address to the clipboard, or offers it for copying by hand when the clipboard is refused. */
+function useCopiedLink() {
   const { t } = useLocale();
   const [copied, setCopied] = useState(false);
-  async function copy() {
+  async function copy(address: string) {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(address);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt(t('Copy this link', 'Diesen Link kopieren'), window.location.href);
+      window.prompt(t('Copy this link', 'Diesen Link kopieren'), address);
     }
   }
-  return <button className="button button-quiet" onClick={() => void copy()}>{copied ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}<span aria-live="polite">{copied ? t('Link copied', 'Link kopiert') : t('Copy link', 'Link kopieren')}</span></button>;
+  return { copied, copy };
+}
+
+/** Copies the address of one list entry. The query names that entry, so the open selection stays as it is. */
+export function CopyItemLink({ query, item }: { query: string; item: string }) {
+  const { t } = useLocale();
+  const { copied, copy } = useCopiedLink();
+  return <span className="entry-copy"><button className="icon-button" onClick={() => void copy(new URL(query, window.location.href).href)} aria-label={t(`Copy link: ${item}`, `Link kopieren: ${item}`)} title={t('Copy link', 'Link kopieren')}>{copied ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}</button><span className="sr-only" aria-live="polite">{copied && t('Link copied', 'Link kopiert')}</span></span>;
+}
+
+/** Copies the current address, which carries the contract, scenario, view and selected clause. */
+export function CopyLink() {
+  const { t } = useLocale();
+  const { copied, copy } = useCopiedLink();
+  return <button className="button button-quiet" onClick={() => void copy(window.location.href)}>{copied ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}<span aria-live="polite">{copied ? t('Link copied', 'Link kopiert') : t('Copy link', 'Link kopieren')}</span></button>;
 }
 
 export function download(name: string, text: string, type = 'application/json') {

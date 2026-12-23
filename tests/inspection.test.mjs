@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { applyScenario, scoreReview } from '../lib/scoring.ts';
-import { canonicalClause, clauseFindings, clauseLabel, displayMetric, findingPriority, findingTier, orderFindings, readout, referenceReleaseReady, reviewChanges, riskFindings, severityGap } from '../lib/inspection.ts';
+import { applyScenario, scenarios, scoreReview } from '../lib/scoring.ts';
+import { canonicalClause, clauseFindings, clauseLabel, displayMetric, findingGrid, findingPriority, findingTier, orderFindings, readout, referenceReleaseReady, reviewChanges, riskFindings, severityGap } from '../lib/inspection.ts';
 
 const benchmark = JSON.parse(fs.readFileSync(new URL('../lib/benchmark.json', import.meta.url)));
 const item = benchmark.cases[0];
@@ -168,4 +168,42 @@ test('alias resolution ignores inherited object properties', () => {
   assert.equal(canonicalClause({}, 'constructor'), 'constructor');
   const review = { clauses: [{ clause_type: 'constructor', text: '' }], risk_flags: [], citations: [] };
   assert.equal(clauseFindings({ ...item.gold, clause_types: [], clause_aliases: {} }, review)[0].key, 'constructor');
+});
+
+const runs = entry => Object.fromEntries(Object.keys(scenarios).map(scenario => {
+  const review = applyScenario(entry.review, scenario);
+  return [scenario, { review, scores: scoreReview(entry.source, entry.gold, review) }];
+}));
+
+test('the finding grid sets one row per risk against every scenario', () => {
+  const grid = findingGrid(item.gold, runs(item));
+  // The order of the findings list for the original fixture, most serious first.
+  assert.deepEqual(grid.map(row => row.key), ['assignment', 'permitted_disclosure', 'notices', 'governing_law', 'definition', 'residual_knowledge', 'term']);
+  const statuses = key => Object.fromEntries(Object.entries(grid.find(row => row.key === key).cells).map(([scenario, cell]) => [scenario, cell && `${cell.status} ${findingTier(cell)}`]));
+  assert.deepEqual(statuses('assignment'), { baseline: 'Severity mismatch exposure', 'no-evidence': 'Severity mismatch exposure', 'missed-risks': 'Missed exposure', 'conflicting-flags': 'Severity mismatch exposure' });
+  assert.deepEqual(statuses('term'), { baseline: 'Match match', 'no-evidence': 'Match match', 'missed-risks': 'Missed exposure', 'conflicting-flags': 'Conflict exposure' });
+  // Without the review's flag, neither side raises a risk for a clause outside the reference risks.
+  assert.deepEqual(statuses('governing_law'), { baseline: 'Extra flag alarm', 'no-evidence': 'Extra flag alarm', 'missed-risks': null, 'conflicting-flags': 'Extra flag alarm' });
+});
+
+test('every grid cell repeats the finding that the review sheet shows for its scenario', () => {
+  for (const entry of benchmark.cases) {
+    const matrix = runs(entry), grid = findingGrid(entry.gold, matrix);
+    assert.equal(new Set(grid.map(row => row.key)).size, grid.length);
+    for (const [scenario, run] of Object.entries(matrix)) {
+      const shown = riskFindings(entry.gold, run.review, run.scores);
+      assert.equal(grid.filter(row => row.cells[scenario]).length, shown.length);
+      for (const row of grid) assert.deepEqual(row.cells[scenario], shown.find(value => value.key === row.key) ?? null);
+    }
+  }
+});
+
+test('the finding grid resolves aliases and keeps a risk that only a later scenario raises', () => {
+  const run = risk_flags => {
+    const review = { clauses: [], citations: [], risk_flags };
+    return { review, scores: scoreReview(item.source, item.gold, review) };
+  };
+  const flag = clause_type => ({ clause_type, severity: 'high', rationale: '' });
+  const grid = findingGrid({ risk_flags: {}, clause_aliases: item.gold.clause_aliases }, { first: run([]), second: run([flag('residuals'), flag('constructor')]) });
+  assert.deepEqual(grid.map(row => [row.key, row.cells.first, row.cells.second.status]), [['residual_knowledge', null, 'Extra flag'], ['constructor', null, 'Extra flag']]);
 });

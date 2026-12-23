@@ -6,8 +6,8 @@ import type { BenchmarkCase, Evaluation } from '@/lib/evaluation';
 import { clauseFindings, findingTier, type RiskFinding } from '@/lib/inspection';
 import { locateSource } from '@/lib/scoring';
 import { useLocale } from './locale';
-import type { List, Panel } from '@/lib/view';
-import { FindingTag, LocatedTag, Severity, download } from './primitives';
+import type { List, Panel, ViewItem } from '@/lib/view';
+import { CopyItemLink, FindingTag, LocatedTag, Severity, download } from './primitives';
 
 export type Citation = { clause_type: string; quote: string; sourceSpan: [number, number] | null; index: number };
 type Clause = ReturnType<typeof clauseFindings>[number];
@@ -33,11 +33,12 @@ type Props = {
   selected: string; active: number | null; external: [number, number] | null; list: List; request: number;
   panel: Panel; onPanel: (panel: Panel) => void;
   onList: (list: List) => void; onSelectClause: (key: string) => void; onSelectCitation: (index: number) => void; onClearExternal: () => void;
+  itemLink: (item: ViewItem) => string;
 };
 
 export function ReviewSheet(props: Props) {
   const { t, label, statusText } = useLocale();
-  const { item, run, rows, citations, canonical, selected, active, list, onList, onSelectClause, onSelectCitation } = props;
+  const { item, run, rows, citations, canonical, selected, active, list, onList, onSelectClause, onSelectCitation, itemLink } = props;
   const clauses = useMemo(() => {
     const rank = (status: string) => ['Missed', 'Extra', 'Matched via alias', 'Matched'].indexOf(status);
     return [...clauseFindings(item.gold, run.review)].sort((a, b) => rank(a.status) - rank(b.status));
@@ -65,7 +66,9 @@ export function ReviewSheet(props: Props) {
   function move(event: KeyboardEvent<HTMLOListElement>) {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
     const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button.entry')];
-    const next = buttons[buttons.findIndex(button => button === document.activeElement) + (event.key === 'ArrowDown' ? 1 : -1)];
+    const from = buttons.findIndex(button => button === document.activeElement);
+    // A row's copy action is no list entry: from there the arrow keys leave the selection alone.
+    const next = from < 0 ? undefined : buttons[from + (event.key === 'ArrowDown' ? 1 : -1)];
     if (!next) return;
     event.preventDefault();
     next.focus();
@@ -93,17 +96,17 @@ export function ReviewSheet(props: Props) {
           const tier = findingTier(row);
           return <Fragment key={row.key}>
             {(index === 0 || findingTier(rows[index - 1]) !== tier) && <li className={`entry-group tier-${tier}`}>{tierTitles[tier]}</li>}
-            <li><button className={`entry tier-${tier}`} aria-current={row.key === selected ? 'true' : undefined} onClick={() => onSelectClause(row.key)}>
+            <li className="entry-row"><button className={`entry tier-${tier}`} aria-current={row.key === selected ? 'true' : undefined} onClick={() => onSelectClause(row.key)}>
               <span className="entry-head"><span className="entry-title">{label(row.key)}</span><FindingTag finding={row} /></span>
               <span className="entry-sub"><span>{t("Reference", "Referenz")} <Severity value={row.expected} /></span><span>{t("Review", "Prüfung")} {row.severities.length > 1 ? [...new Set(row.severities)].map(value => <Severity key={value} value={value} />) : <Severity value={row.predicted} />}</span></span>
-            </button></li>
+            </button><CopyItemLink query={itemLink({ finding: row.key })} item={label(row.key)} /></li>
           </Fragment>;
         })}
-        {list === 'quotations' && citations.map(citation => <li key={citation.index}>
+        {list === 'quotations' && citations.map(citation => <li className="entry-row" key={citation.index}>
           <button className={`entry ${citation.sourceSpan ? '' : 'tier-alarm'}`} aria-current={citation.index === active ? 'true' : undefined} onClick={() => onSelectCitation(citation.index)}>
             <span className="entry-head"><span className="entry-title"><span className="quote-number">{citation.index + 1}</span>{label(canonical(citation.clause_type))}</span><LocatedTag located={!!citation.sourceSpan} /></span>
             <span className="entry-quote">“{citation.quote}”</span>
-          </button>
+          </button><CopyItemLink query={itemLink({ quote: citation.index })} item={`${t('Quotation', 'Zitat')} ${citation.index + 1}, ${label(canonical(citation.clause_type))}`} />
         </li>)}
         {list === 'clauses' && clauses.map(clause => <li key={clause.key}>
           <button className={`entry ${clause.status === 'Missed' ? 'tier-exposure' : clause.status === 'Extra' ? 'tier-alarm' : ''}`} aria-current={clause.key === selected ? 'true' : undefined} onClick={() => onSelectClause(clause.key)}>

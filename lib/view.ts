@@ -37,3 +37,17 @@ export function viewQuery(view: View, defaults: Pick<View, 'caseId' | 'scenario'
   if (view.edition) params.set('edition', view.edition);
   return `?${params.toString()}`;
 }
+
+/** The heading of the provenance panel in the Method tab. */
+export const provenanceHeading = 'provenance-heading';
+export type ViewItem = { finding: string } | { quote: number };
+/** What a link to one place keeps from the current view: the result it belongs to, never the open selection. */
+const frame = ({ caseId, scenario, locale, edition }: Pick<View, 'caseId' | 'scenario' | 'locale' | 'edition'>): View => ({ caseId, scenario, locale, edition, compare: '', tab: 'review', list: 'findings', finding: null, quote: null, comparedQuote: null, panel: 'list', guided: false });
+/** The address of one finding or quotation. A quotation is named by its index alone; parseView derives its clause. */
+export function itemView(view: Parameters<typeof frame>[0], item: ViewItem, defaults: Pick<View, 'caseId' | 'scenario'>) {
+  return viewQuery({ ...frame(view), ...('quote' in item ? { list: 'quotations', quote: item.quote, panel: 'contract' } : { finding: item.finding, panel: 'detail' }) }, defaults);
+}
+/** The address of the provenance panel, for the result of the given view. */
+export function methodView(view: Parameters<typeof frame>[0], defaults: Pick<View, 'caseId' | 'scenario'>) {
+  return `${viewQuery({ ...frame(view), tab: 'method' }, defaults)}#${provenanceHeading}`;
+}
