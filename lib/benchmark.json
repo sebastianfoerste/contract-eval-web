@@ -592,7 +592,7 @@
     }
   ],
   "goldStatus": "v1 reference answers; v2 evidence: awaiting_returns",
-  "integritySha256": "21b0ffbf3f8054e82ae722ec76896f96eb72cbc2505350f5bd3d5e41b96c02ea",
+  "integritySha256": "a127b4b7143f60f1ccfd74ef6cfb39a8d87cb671a0016bb6f3c6796c9e9b055d",
   "methodologyHashes": {
     "src/contract_eval/__init__.py": "dda1d0206b667dedb690a8f56edcef647f62b81839a46a2cb3d03812b4c574b5",
     "src/contract_eval/__main__.py": "aed5144e7ede0574db80acd4336c9d7d8491285921234e5fda90d13ce45d5381",
@@ -615,12 +615,13 @@
     "src/contract_eval/capture.py": "d9bde782f335f2fc4c2322c96a5f6a7fc66ba338fd4a2e4b91952abee2f49016",
     "src/contract_eval/capture_runner.py": "119645cd682a13ac7729a0412336a253db77d7cf0bcac723805a55aff800a7cd",
     "src/contract_eval/cases.py": "72d4a81a714dc3152b71d955192f1e3a52f0bc9a4eb251f4fefacce1471c7d69",
-    "src/contract_eval/cli.py": "50cb3771c3fc6bf9b79c577dcb7ffa6c5328f81e0384bedaf973656fe5e35bd2",
+    "src/contract_eval/cli.py": "d8599a7724b1201cc61e2292820b3c83d89881b803f677a54abf6fb04df66898",
     "src/contract_eval/consistency.py": "8a11a993dd3e0f46e6e3539f85cfcd129d89134a0dde3dcf658a3d1205ed4f5c",
     "src/contract_eval/evidence.py": "d9aa8baa47d79a6edf98b6e10120ecb39c7edbfcc2767e73a299c95a611c3bd3",
     "src/contract_eval/github_action.py": "4e5e2e9b86d7e2a7dee4e74e84443d7a8d5d8c31b98a6286ed34ecd6ed36e239",
     "src/contract_eval/gold_v2.py": "be6655de31524a5db6e9af5c337aa3e39b278e1917e88f4fdff6efbf52f71870",
     "src/contract_eval/judge_calibration.py": "62ad683ad4496fe467bf82faaacc9daec4f4aba42dd061434e2996f437bfc749",
+    "src/contract_eval/junit.py": "1e1a2bfe9915b284c47ca73bcc86c4053e7274c93fd2ac636385cace25d3c621",
     "src/contract_eval/matter.py": "b7d0c80fc150c08ca468faa16c876c5d21c9592c773ef85eddde7cf792f8adea",
     "src/contract_eval/matter_cli.py": "7684ba6b350c72887f1106a5cfa0c9ea5d3cede42e8842e8d43e45ed24169daf",
     "src/contract_eval/matter_experiment.py": "b184433238840f863dd7ff1075e9276f6f1b9f69c38ecc394d7570a90f219453",
@@ -641,7 +642,7 @@
     "src/contract_eval/reviewer_sessions.py": "5ea1a2782269710faa854d0cff4d06ca2c2865af75f777c530b40fda68a2f77d",
     "src/contract_eval/robustness.py": "83595e7f7bd7dca8543276a69feddd63171b76f6747fc527e54702706f5ed4d3",
     "src/contract_eval/schemas.py": "7d789208572654be19f40b634043a6b5d62c7da0bb1961dbf895aea98c95c9d1",
-    "src/contract_eval/scorecard.py": "a51378eb494eeec0b04f1bf4cb2e5b64006836e2033061efa24615bdb98a34db",
+    "src/contract_eval/scorecard.py": "1e2ce4d7d48619c28285b42a0b5d440a6536cca1735014bf8f42d64cc75455c4",
     "src/contract_eval/scorer.py": "11667faa224e4c6799908c49976260d250380bd678b8d4414cb751a42e6bf730",
     "src/contract_eval/upgrade.py": "0313e0f8e3076a7616b052791f1f3afef511eb1c1e98fb188469e2588bd5d69d",
     "src/contract_eval/web_export.py": "df9af6d9bffdc105fefaedb9a6eae20971d8acb7f76697cffd8636852cb90f20"
@@ -684,6 +685,6 @@
   "repository": "https://github.com/sebastianfoerste/contract-review-eval-harness",
   "schema": "contract-eval.web-benchmark.v2",
   "scoringEdition": "v1",
-  "sourceCommit": "92915cd78b37ead0306e6a9d3cc475c85d8282f2",
+  "sourceCommit": "1021487ba93cbf333a300b12f41a2d6a97100a87",
   "version": "0.7.0rc1"
 }
