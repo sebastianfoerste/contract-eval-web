@@ -1,5 +1,5 @@
 import type { Locale } from './i18n.ts';
-export const tabs = ['review', 'compare', 'method'] as const;
+export const tabs = ['review', 'compare', 'own', 'method'] as const;
 export type Tab = (typeof tabs)[number];
 export const lists = ['findings', 'quotations', 'clauses'] as const;
 export type List = (typeof lists)[number];

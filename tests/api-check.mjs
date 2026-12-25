@@ -23,10 +23,11 @@ for (const [path, ...expected] of [
  ['/report?edition='+'0'.repeat(40),'Reference edition changed','Edition v1 · '+edition],
  ['/?guide=0','Edition v1 · '+edition,'aria-label="Copy link: Notices"'],
  ['/?guide=0&list=quotations&lang=de','Referenzstand v1 · '+edition,'aria-label="Link kopieren: Zitat 1, '],
+ ['/?guide=0&tab=own','id="own-text"','never sent to a server'],
  ['/?guide=0&tab=compare','class="grid-cell tier-exposure"','class="grid-cell tier-alarm"','class="grid-cell tier-match"'],
 ]) {
  const response=await call(path);
  assert.equal(response.status,200);
  for (const text of expected) assert.ok(response.text.includes(text),`Missing page content at ${path}: ${text}`);
 }
-console.log('PASS: 12 HTTP scoring comparisons, 5 invalid-request checks and 5 page checks.');
+console.log('PASS: 12 HTTP scoring comparisons, 5 invalid-request checks and 6 page checks.');
