@@ -13,6 +13,11 @@ test('precise views preserve case, scenario, quotation, comparison, language and
   const view={...empty,caseId:'saas',scenario:'no-evidence',compare:'baseline',tab:'compare',list:'quotations',finding:'fees',comparedQuote:0,locale:'de',panel:'contract',edition:'a'.repeat(40)};
   assert.deepEqual(parseView(params(viewQuery(view,defaults)),catalog),view);
 });
+test('a link opens the tab for an own review and carries nothing of the review itself',()=>{
+  const query=viewQuery({...empty,tab:'own'},defaults);
+  assert.deepEqual(parseView(params(query),catalog),{...empty,tab:'own'});
+  assert.deepEqual(Object.keys(params(query)),['tab','compare','guide']);
+});
 test('quotation indices identify exact repeated passages and choose their canonical clause',()=>{
   assert.deepEqual(parseView({quote:'2',finding:'term'},catalog),{...empty,finding:'notices',quote:1,panel:'contract'});
   const exact = {...empty,quote:1,finding:'notices',panel:'contract'};

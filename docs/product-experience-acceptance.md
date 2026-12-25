@@ -22,9 +22,15 @@ The separate `/candidates` replay viewer and `/candidates/experiment` bundle vie
 
 The unit tests cover the links, the grid rows and the edition label, and the HTTP suite checks that the server renders them. Clicks, focus and the queue were checked in a scripted Chromium session. That script is not part of the repository.
 
+## Added on 2026-12-25
+
+- The **Your review** tab scores a review that the user pastes or opens as JSON against one of the three bundled cases, with the same TypeScript scorer. The text stays in the page's memory. It is not sent, stored or added to the address.
+- The bundled fixtures and an opened review are validated through one definition of the review format, `lib/review-schema.ts`.
+- Annotation and adjudication screens for a second annotator were not added. No independent return exists yet, and this app holds the v1 reference answers, which the annotation pack withholds from that annotator.
+
 ## Verification evidence
 
-- `npm run check`: lint, TypeScript, unit/parity tests, production build and local Worker HTTP checks. The HTTP suite includes 12 scored scenarios, five invalid requests and content checks on five server-rendered pages.
+- `npm run check`: lint, TypeScript, unit/parity tests, production build and local Worker HTTP checks. The HTTP suite includes 12 scored scenarios, five invalid requests and content checks on six server-rendered pages.
 - Unit coverage includes all 30 existing Python v1 parity vectors, locale identity invariance, exact URL restoration and range validation, English/German report preservation, missing denominators and theme cycles with denied storage.
 - Chrome at 390 CSS pixels: finding to explanation to contract, focus placement, exact quotation highlight after reload and no document-level horizontal overflow. The comparison table intentionally has a labeled, keyboard-focusable horizontal scroll region.
 - Chrome desktop: arrow navigation changed focus and selected finding together; scenario selection returned the expected server-scored result; DE/EN switches preserved selection. Own and removed comparison quotation links restored the exact passage. A changed harness edition visibly warned in the workspace and blocked the historical print report.
@@ -35,4 +41,4 @@ The unit tests cover the links, the grid rows and the edition label, and the HTT
 
 The planned lawyer/client-role usability sessions have not occurred. Screen-reader testing, a wider browser/device matrix, wider PDF/browser coverage and deployed smoke tests remain separate gates. The fixed examples do not establish general model quality or legal correctness. Independent annotations and any later live recording must enter through the harness workflow before the viewer can support new result claims.
 
-The roadmap's editor, ownership handover and supervised public-document pilot are outside this repository's current implementation. The app continues to accept only bundled synthetic material.
+The roadmap's editor, ownership handover and supervised public-document pilot are outside this repository's current implementation. The app continues to score only against bundled synthetic contracts and accepts no contract upload.

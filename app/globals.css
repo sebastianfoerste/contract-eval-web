@@ -461,6 +461,23 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
 .saved-run small { display: block; margin-top: 2px; color: var(--ink-3); font-size: 12.5px; }
 .saved-run-score { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
 
+/* ---------- A reviewer's own review ---------- */
+
+.own-review { display: flex; flex-direction: column; gap: 16px; }
+.own-form { display: flex; flex-direction: column; gap: 14px; padding: 0 20px 18px; }
+.own-form .deck-hint { margin: 0; overflow-wrap: anywhere; }
+.own-field { display: flex; flex-direction: column; gap: 6px; }
+.own-field label { color: var(--ink-2); font-size: 13px; font-weight: 650; }
+.own-field textarea { width: 100%; min-height: 220px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); color: var(--ink); font-family: var(--font-mono); font-size: 13px; line-height: 1.55; resize: vertical; }
+.own-field textarea::placeholder { color: var(--ink-3); opacity: 1; }
+.own-field textarea[aria-invalid=true] { border-color: var(--exposure); }
+#own-problem:empty, .own-form [role=status]:empty { display: none; }
+.own-problem { padding: 10px 14px; border: 1px solid var(--exposure-line); border-radius: 8px; background: var(--exposure-soft); color: var(--exposure); font-size: 13.5px; overflow-wrap: anywhere; }
+.own-problem p { margin: 0; font-weight: 650; }
+.own-problem ul { margin: 6px 0 0; padding-left: 18px; list-style: disc; }
+.own-result .panel-heading p { max-width: 86ch; }
+.own-quotes li { grid-template-columns: 28px minmax(0, 1fr) auto; }
+
 /* ---------- Method ---------- */
 
 .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -521,7 +538,7 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
 @media (max-width: 640px) {
   .premise { font-size: 14.5px; }
   .deck { padding: 12px 12px 8px; }
-  .segmented:has(input[name=contract]) { grid-template-columns: minmax(0, 1fr); }
+  .segmented:has(input[name=contract]), .segmented:has(input[name=own-contract]) { grid-template-columns: minmax(0, 1fr); }
   .scoreband { grid-template-columns: minmax(0, 1fr); }
   .score, .score:nth-child(4) { border-left: 0; }
   .score:nth-child(n + 2) { border-top: 1px solid var(--line-2); }
@@ -533,6 +550,8 @@ mark.is-active .mark-tag { background: var(--mark-ring); }
   .contract-body { padding: 16px 16px 24px 24px; font-size: 16px; }
   .contract-body .in-section::before { left: -12px; }
   .change-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 14px; }
+  .own-form { padding: 0 14px 14px; }
+  .own-quotes .quote-number { justify-self: start; }
   .formulas dl > div, .provenance dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .provenance dd { margin-bottom: 8px; }
 }

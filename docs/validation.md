@@ -23,6 +23,8 @@ The 2026-10-10 local browser check covered guided entry, DE/EN switching, keyboa
 
 The 2026-12-22 local check in Chromium covered the link action with an allowed and a refused clipboard, grid cells at 1440 and 375 CSS pixels, a cell chosen while another result was loading, a failed request with its retry, and the edition label on both pages. The header was measured from 320 to 1000 CSS pixels in both languages. The new list actions and grid cells add no page scrolling outside their own scroll regions. The new text and background pairs measured 5.26:1 or better in both themes. These interactions have no automated test, because the repository has no browser test setup.
 
+The 2026-12-25 local check in Chrome covered the **Your review** tab against the production build: invalid JSON, a wrong shape, an oversized file, a pasted and an opened review, a change of case, the result download, keyboard use, a tab change and a reload. The recorded requests contained no part of the opened review and used no method other than GET, and neither the address nor the browser storage contained it. At 375 CSS pixels in German and the dark theme the page did not scroll sideways. The new text and background pairs measured 5.35:1 or better in both themes. The script is not part of the repository.
+
 Tests cover denied-storage theme behavior, locale-invariant score identities and URL allowlists. The HTTP gate checks the report route and the workspace page alongside the original scoring requests. See [implementation and acceptance notes](product-experience-acceptance.md) for the scope and remaining human acceptance work.
 
 The optional WebMCP registration is feature-detected. Ordinary app functions use the visible controls and evaluation API independently of WebMCP.
