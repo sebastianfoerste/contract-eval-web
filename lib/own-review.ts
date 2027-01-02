@@ -1,4 +1,4 @@
-import type { ZodIssue } from 'zod';
+import type { z } from 'zod';
 import type benchmark from './benchmark';
 import type { BenchmarkCase } from './evaluation';
 import { copy, type Locale } from './i18n.ts';
@@ -20,15 +20,21 @@ export type ReviewProblem = { kind: 'empty' | 'size' | 'unreadable' } | { kind: 
 export type ParsedReview = { review: Review; problem?: undefined } | { review?: undefined; problem: ReviewProblem };
 
 /** `risk_flags[2].severity`, counted from zero as in the JSON itself. */
-const pathText = (path: (string | number)[]) => path.reduce<string>((text, part) => typeof part === 'number' ? `${text}[${part}]` : text ? `${text}.${part}` : part, '');
+const pathText = (path: PropertyKey[]) => path.reduce<string>((text, part) => typeof part === 'number' ? `${text}[${part}]` : text ? `${text}.${String(part)}` : String(part), '');
 
-function shapeIssue(issue: ZodIssue): ShapeIssue {
-  const path = pathText(issue.path);
-  if (issue.code === 'invalid_enum_value') return { path, problem: 'severity', expected: 'severity', received: String(issue.received) };
+/** The JSON type of a value; `undefined` stands for a field that is missing. */
+const typeName = (value: unknown) => value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+
+/** Needs issues that carry their input, so the parse sets `reportInput`. */
+function shapeIssue(issue: z.core.$ZodIssue): ShapeIssue {
+  const path = pathText(issue.path), received = typeName(issue.input);
+  // Severity is the only enum of the shape, and a wrong or missing enum value has its own issue code.
+  if (issue.code === 'invalid_value') {
+    if (typeof issue.input === 'string') return { path, problem: 'severity', expected: 'severity', received: issue.input };
+    return { path, problem: received === 'undefined' ? 'missing' : 'type', expected: 'severity', received };
+  }
   if (issue.code !== 'invalid_type') return { path, problem: 'type', expected: '', received: '' };
-  // An enum reports its options as the expected type; severity is the only enum of the shape.
-  const expected = issue.expected.includes("'") ? 'severity' : issue.expected;
-  return { path, problem: issue.received === 'undefined' ? 'missing' : 'type', expected, received: issue.received };
+  return { path, problem: received === 'undefined' ? 'missing' : 'type', expected: issue.expected, received };
 }
 
 export function parseReview(text: string): ParsedReview {
@@ -37,7 +43,7 @@ export function parseReview(text: string): ParsedReview {
   if (new TextEncoder().encode(json).length > MAX_REVIEW_BYTES) return { problem: { kind: 'size' } };
   let value: unknown;
   try { value = JSON.parse(json); } catch (cause) { return { problem: { kind: 'json', detail: cause instanceof Error ? cause.message : '' } }; }
-  const parsed = ownReviewSchema.safeParse(value);
+  const parsed = ownReviewSchema.safeParse(value, { reportInput: true });
   return parsed.success ? { review: parsed.data } : { problem: { kind: 'shape', issues: parsed.error.issues.map(shapeIssue) } };
 }
 

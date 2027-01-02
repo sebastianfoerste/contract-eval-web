@@ -34,7 +34,7 @@ The Python harness is the source of truth. This app displays its export and neve
 
 ## Set up and check
 
-You need Node 22.13 or later.
+You need Node 22.19 or later.
 
 ```bash
 npm run install:ci   # the locked dependencies

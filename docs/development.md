@@ -1,6 +1,6 @@
 # Development
 
-Use Node 22.13 or later. [CONTRIBUTING.md](../CONTRIBUTING.md) has the ground rules for a change.
+Use Node 22.19 or later. [CONTRIBUTING.md](../CONTRIBUTING.md) has the ground rules for a change.
 
 ```bash
 npm run install:ci

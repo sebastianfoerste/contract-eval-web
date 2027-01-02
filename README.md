@@ -10,7 +10,7 @@ This application is the interactive explorer for the Contract Review Evaluation 
 
 ## Run it locally
 
-The app needs Node 22.13 or later:
+The app needs Node 22.19 or later:
 
 ```bash
 npm run install:ci
