@@ -20,9 +20,9 @@ async function readBody(body: ReadableStream<Uint8Array>) {
   return bytes;
 }
 export async function POST(request: Request) {
-  // Read the body before any answer, including the 415. Wrangler's local proxy
-  // fails to forward a body the Worker answered without reading; its connection
-  // to the Worker then drops and the next GET waits for a reload that never comes.
+  // Read the body before any answer, including the 415. With Wrangler 4.92.0, the
+  // local proxy failed to forward a body the Worker answered without reading, and
+  // the next GET waited for a reload that never came.
   const bytes = request.body ? await readBody(request.body) : undefined;
   if (!request.headers.get('content-type')?.startsWith('application/json')) return Response.json({error:'Send a JSON evaluation request.'},{status:415});
   if (bytes === undefined) return Response.json({error:'Missing request body.'},{status:400});

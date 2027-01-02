@@ -10,9 +10,9 @@ portServer.close();
 await once(portServer, 'close');
 
 const origin = `http://127.0.0.1:${port}`;
-// Only the debug level shows uncaught runtime exceptions. One answer sent before
-// its request body was read raises such an exception every time, while the stalled
-// request it can cause in Wrangler's local proxy depends on timing.
+// Only the debug level shows uncaught runtime exceptions, such as one thrown after
+// the answer was sent. An answer sent before its request body was read no longer
+// raises one with Wrangler 4.176.1, so this check does not find that mistake.
 const server = spawn(process.execPath, ['--import', './scripts/sites-env.mjs', './node_modules/wrangler/bin/wrangler.js', 'dev', '--config', 'dist/server/wrangler.json', '--local', '--persist-to', '.wrangler/state', '--ip', '127.0.0.1', '--inspector-port', '0', '--port', String(port), '--log-level', 'debug'], { stdio: ['ignore', 'pipe', 'pipe'] });
 let log = '';
 const uncaught = [];

@@ -84,6 +84,11 @@ test('a wrong shape names every place to correct', () => {
     { path: 'risk_flags[2].severity', problem: 'missing', expected: 'severity', received: 'undefined' },
     { path: 'risk_flags[2].rationale', problem: 'type', expected: 'string', received: 'number' },
   ]);
+  // A severity that is not text is a wrong type, and a present null is not a missing field.
+  assert.deepEqual(issues({ ...empty, risk_flags: [{ ...flag, severity: 3 }, { ...flag, severity: null }] }), [
+    { path: 'risk_flags[0].severity', problem: 'type', expected: 'severity', received: 'number' },
+    { path: 'risk_flags[1].severity', problem: 'type', expected: 'severity', received: 'null' },
+  ]);
 });
 
 test('shape errors are explained in both languages and long lists are cut with a count', () => {
